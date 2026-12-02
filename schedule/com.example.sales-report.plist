@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  売上集計レポートの定期実行（macOS launchdの設定例）
+  毎月1日7:00に実行。スリープ中で逃した場合は復帰後に実行される。
+  登録:
+    cp com.example.sales-report.plist ~/Library/LaunchAgents/
+    launchctl load ~/Library/LaunchAgents/com.example.sales-report.plist
+  確認:
+    launchctl list | grep sales-report
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.example.sales-report</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/opt/sales-report/schedule/run_report.sh</string>
+  </array>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Day</key>
+    <integer>1</integer>
+    <key>Hour</key>
+    <integer>7</integer>
+    <key>Minute</key>
+    <integer>0</integer>
+  </dict>
+  <key>StandardOutPath</key>
+  <string>/opt/sales-report/logs/launchd.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>/opt/sales-report/logs/launchd.err.log</string>
+</dict>
+</plist>

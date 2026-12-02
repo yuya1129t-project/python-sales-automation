@@ -1,0 +1,9 @@
+# 売上集計レポートの定期実行（cronの設定例）
+# 毎月1日の朝7時に前月までのレポートを作る。
+# 登録: crontab -eでこの行を貼り付ける（パスは環境に合わせて変える）
+#
+# 分 時 日 月 曜日  コマンド
+0 7 1 * *  /opt/sales-report/schedule/run_report.sh >> /opt/sales-report/logs/cron.log 2>&1
+
+# 毎週月曜の朝7時にも速報を作る場合
+# 0 7 * * 1  /opt/sales-report/schedule/run_report.sh >> /opt/sales-report/logs/cron.log 2>&1
